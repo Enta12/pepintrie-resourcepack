@@ -6,9 +6,9 @@ This is the single resource pack of the Pepintrie server. It serves the [coin da
 
 It also carries the four **Pacte de Balca** seal textures of the Muerte datapack (`muerte:pact_neuf`, `pact_fissure`, `pact_effrite`, `pact_mourant`, lease 4 to 1), in `assets/muerte/`. In game, run `/function muerte:pact/use_pack` to switch the Pacte to these models.
 
-**Minecraft 26.3** (resource pack format **97.1**) — also requires the datapack or plugin that registers these items.
+**Minecraft 26.4** (resource pack format **104.0**) — also requires the datapack or plugin that registers these items.
 
-It also carries the skins of the Muerte **skin zombies** and of the Pacte shop priest, shown through the client mod **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Fabric / NeoForge, available for 26.3). The datapack puts each skin in a scoreboard team (`zskin.<id>`, `muerte.shop_balca`); ETF matches the team in `assets/minecraft/optifine/random/entity/{zombie,villager}/*.properties` and swaps the texture on the client only. Without ETF, players see the vanilla zombie or villager. The shop villagers also get blank (fully transparent) versions of their vanilla biome-type, profession and level layers (`villager/type`, `villager/profession`, `villager/profession_level`), only for the shop teams, so the vanilla cleric robe and cape do not draw over the custom skin. ETF requires textures named `zombie<N>.png` / `villager<N>.png` (N from 2) and refers to them by number.
+It also carries the skins of the Muerte **skin zombies** and of the Pacte shop priest, shown through the client mod **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Fabric / NeoForge, available for 26.4). The datapack puts each skin in a scoreboard team (`zskin.<id>`, `muerte.shop_balca`); ETF matches the team in `assets/minecraft/optifine/random/entity/{zombie,villager}/*.properties` and swaps the texture on the client only. Without ETF, players see the vanilla zombie or villager. The shop villagers also get blank (fully transparent) versions of their vanilla biome-type, profession and level layers (`villager/type`, `villager/profession`, `villager/profession_level`), only for the shop teams, so the vanilla cleric robe and cape do not draw over the custom skin. ETF requires textures named `zombie<N>.png` / `villager<N>.png` (N from 2) and refers to them by number.
 
 To add or update a skin: `python3 tools/add_zombie_skin.py <id> <skin.png> [--mob zombie|husk|drowned|zombie_villager|parched|frostbite]` (remove one with `--remove <id>`) (64x32/64x64 player layout), then register it in game with `/function zskin:add {id:"<id>",player:"<name>",mob:"minecraft:<mob>"}`. A player may have several skins.
 
@@ -144,7 +144,7 @@ assets/coins/textures/item/coin_yasuu19_gold.png   ✅
 | Folder in `resourcepacks/` | Windows handles paths → OK |
 | Zip with `\` in entries | Game cannot resolve paths → broken pack or missing textures |
 
-The GitHub “Source code” zip also includes a subfolder (`pepintrie-resourcepack-26.3/`): unusable as a Minecraft zip as-is. Use the **`pepintrie-resourcepack.zip`** release asset instead.
+The GitHub “Source code” zip also includes a subfolder (`pepintrie-resourcepack-26.4/`): unusable as a Minecraft zip as-is. Use the **`pepintrie-resourcepack.zip`** release asset instead.
 
 ## Creating the archive for a release
 
