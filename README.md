@@ -10,6 +10,8 @@ It also carries the four **Pacte de Balca** seal textures of the Muerte datapack
 
 It also carries the skins of the Muerte **skin zombies** and of the Pacte shop priest, shown through the client mod **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Fabric / NeoForge, available for 26.4). The datapack puts each skin in a scoreboard team (`zskin.<id>`, `muerte.shop_balca`); ETF matches the team in `assets/minecraft/optifine/random/entity/{zombie,villager}/*.properties` and swaps the texture on the client only. Without ETF, players see the vanilla zombie or villager. The shop villagers also get blank (fully transparent) versions of their vanilla biome-type, profession and level layers (`villager/type`, `villager/profession`, `villager/profession_level`), only for the shop teams, so the vanilla cleric robe and cape do not draw over the custom skin. ETF requires textures named `zombie<N>.png` / `villager<N>.png` (N from 2) and refers to them by number.
 
+Zombie skins are also copied to `assets/zskin/textures/head/<id>.png` by the same script: the [charged creeper heads datapack](https://github.com/Enta12/charged-creeper-heads-datapack) uses them as the texture of the head it drops (`profile` texture `zskin:head/<id>`).
+
 To add or update a skin: `python3 tools/add_zombie_skin.py <id> <skin.png> [--mob zombie|husk|drowned|zombie_villager|parched|frostbite]` (remove one with `--remove <id>`) (64x32/64x64 player layout), then register it in game with `/function zskin:add {id:"<id>",player:"<name>",mob:"minecraft:<mob>"}`. A player may have several skins.
 
 ## Installation

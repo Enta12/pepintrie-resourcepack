@@ -13,6 +13,8 @@ ETF needs textures named <mob><N>.png (N from 2) and a <mob>.properties whose te
 and teams.<n>=zskin.<id> lines pick the texture for mobs in the team zskin.<id>.
 The mapping is kept in tools/zombie_skins.json (zombie) or tools/skins_<mob>.json, and the .properties file
 is regenerated from it.
+Zombie skins are also copied to assets/zskin/textures/head/<id>.png (used for the head dropped by
+the charged-creeper-heads datapack).
 """
 import json
 import re
@@ -35,6 +37,12 @@ def paths(mob):
     return folder, manifest
 
 
+def head_path(sid):
+    """Zombie skins are also copied as a plain texture, so the charged-creeper-heads datapack can put them on a
+    player head (profile texture zskin:head/<id>). Not a mob texture: ETF does not read this copy."""
+    return ROOT / "assets/zskin/textures/head" / f"{sid}.png"
+
+
 def load(manifest):
     return json.loads(manifest.read_text()) if manifest.is_file() else {}
 
@@ -55,6 +63,8 @@ def remove(mob, sid):
         sys.exit(f"unknown skin id for {mob}: {sid}")
     del data[n]
     (folder / f"{mob}{n}.png").unlink(missing_ok=True)
+    if mob == "zombie":
+        head_path(sid).unlink(missing_ok=True)
     manifest.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
     write_properties(mob, folder, data)
     print(f"{sid}: removed {mob}{n}.png, {len(data)} skin(s) left")
@@ -84,6 +94,9 @@ def main():
     dst = folder / f"{mob}{n}.png"
     if src.resolve() != dst.resolve():
         shutil.copyfile(src, dst)
+    if mob == "zombie":
+        head_path(sid).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(dst, head_path(sid))
     manifest.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
     write_properties(mob, folder, data)
     print(f"{sid}: {mob}{n}.png, {len(data)} skin(s) in {mob}.properties")
